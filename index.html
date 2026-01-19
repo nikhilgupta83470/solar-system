@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>solar systemt</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: sticky;
+      }
+      .container {
+        height: 100vh;
+        width: 40em;
+        position: relative;
+        font-size: 10px;
+      }
+      .sun {
+        height: 4rem;
+        width: 4rem;
+        border-radius: 50%;
+        box-shadow: 0px 0px 12px white;
+        background-color: yellow;
+        position: absolute;
+        left: 12em;
+        top: 30em;
+      }
+      .earth,
+      .moon,
+      .mars,
+      .moon2,
+      .jupter,
+      .moon3,
+      .saturn,
+      .moon4,
+      .neptune,
+      .moon5,
+      .urns,
+      .moon6 {
+        position: absolute;
+        border-style: solid;
+        border-color: white transparent transparent transparent;
+        border-width: 0.1em 0.1em 0 0;
+        border-radius: 50%;
+      }
+      .earth {
+        top: 23em;
+        left: 5em;
+        width: 20em;
+        height: 20em;
+        animation: orbit 8s infinite linear;
+      }
+      .moon {
+        top: 0.2em;
+        right: 1em;
+        width: 6em;
+        height: 6em;
+        animation: orbit 2s infinite linear;
+      }
+      .earth::before,
+      .moon::before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .earth::before {
+        top: 1em;
+        right: 2.8em;
+        width: 3em;
+        height: 3em;
+        background-color: aqua;
+      }
+      .moon::before {
+        top: 0.1em;
+        right: 0.8em;
+        width: 1.2em;
+        height: 1.2em;
+        background-color: silver;
+      }
+
+      .moon2:before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .mars::before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .mars {
+        top: 18em;
+        left: 0em;
+        width: 30em;
+        height: 30em;
+        animation: orbit 10s infinite linear;
+      }
+      .moon2 {
+        top: 1em;
+        right: 1.5em;
+        width: 6em;
+        height: 6em;
+        animation: orbit 2s infinite linear;
+      }
+      .mars::before {
+        top: 2.6em;
+        right: 3.4em;
+        width: 3em;
+        height: 3em;
+        background-color: rgb(232, 52, 12);
+      }
+      .moon2::before {
+        top: 0.1em;
+        right: 0.8em;
+        width: 1.2em;
+        height: 1.2em;
+        background-color: silver;
+      }
+      .jupter {
+        top: 13em;
+        right: 5em;
+        width: 40em;
+        height: 40em;
+        animation: orbit 15s infinite linear;
+      }
+      .moon3 {
+        top: 2.4em;
+        right: 2.1em;
+        width: 6em;
+        height: 6em;
+        animation: orbit 2s infinite linear;
+      }
+      .moon3:before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .jupter::before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .jupter::before {
+        top: 4.7em;
+        right: 3.6em;
+        width: 3em;
+        height: 3em;
+        background-color: rgb(63, 19, 220);
+      }
+      .moon3::before {
+        top: 0.1em;
+        right: 0.8em;
+        width: 1.2em;
+        height: 1.2em;
+        background-color: silver;
+      }
+      .saturn {
+        top: 7.5em;
+        right: 0em;
+        width: 50em;
+        height: 50em;
+        animation: orbit 20s infinite linear;
+      }
+      .moon4 {
+        top: 4.2em;
+        right: 3.5em;
+        width: 6em;
+        height: 6em;
+        box-shadow: 0px 0px 2px white;
+        animation: orbit 2s infinite linear;
+      }
+      .moon4:before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .saturn::before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .saturn::before {
+        top: 6em;
+        right: 5em;
+        width: 3em;
+        height: 3em;
+        background-color: rgb(211, 13, 155);
+      }
+      .moon4::before {
+        top: 0.1em;
+        right: 0.8em;
+        width: 1.2em;
+        height: 1.2em;
+        background-color: silver;
+      }
+      .neptune {
+        top: 1.5em;
+        right: -6em;
+        width: 60em;
+        height: 60em;
+        animation: orbit 25s infinite linear;
+      }
+      .moon5 {
+        top: 6.3em;
+        right: 4.2em;
+        width: 6em;
+        height: 6em;
+
+        animation: orbit 2s infinite linear;
+      }
+      .moon5:before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .neptune::before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .neptune::before {
+        top: 8em;
+        right: 6em;
+        width: 3em;
+        height: 3em;
+        background-color: rgb(63, 246, 17);
+      }
+      .moon5::before {
+        top: 0.1em;
+        right: 0.8em;
+        width: 1.2em;
+        height: 1.2em;
+        background-color: silver;
+      }
+      .urns {
+        top: -4.5em;
+        right: -13.5em;
+        width: 75em;
+        height: 75em;
+        animation: orbit 30s infinite linear;
+      }
+      .moon6 {
+        top: 8.6em;
+        right: 6.9em;
+        width: 6em;
+        height: 6em;
+
+        animation: orbit 2s infinite linear;
+      }
+      .moon6:before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .urns::before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+      }
+      .urns::before {
+        top: 10em;
+        right: 8.5em;
+        width: 3em;
+        height: 3em;
+        background-color: rgb(211, 157, 7);
+      }
+      .moon6::before {
+        top: 0.1em;
+        right: 0.8em;
+        width: 1.2em;
+        height: 1.2em;
+        background-color: silver;
+      }
+      @keyframes orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="sun"></div>
+      <div class="earth">
+        <div class="moon"></div>
+      </div>
+      <div class="mars">
+        <div class="moon2"></div>
+      </div>
+      <div class="jupter">
+        <div class="moon3"></div>
+      </div>
+      <div class="saturn">
+        <div class="moon4"></div>
+      </div>
+      <div class="neptune">
+        <div class="moon5"></div>
+      </div>
+      <div class="urns">
+        <div class="moon6"></div>
+      </div>
+    </div>
+  </body>
+</html>
